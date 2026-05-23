@@ -1,0 +1,2571 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PixGateway — Dicionário de TI & Segurança</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,700;0,900;1,300;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0F1A14;
+  --ink2: #2C3E34;
+  --ink3: #4A6558;
+  --muted: #8AA296;
+  --dim: #B8CCC4;
+  --paper: #F5F7F5;
+  --surface: #FFFFFF;
+  --border: #E0EAE4;
+  --green: #00A86B;
+  --green-light: #E8F7F1;
+  --green-mid: rgba(0,168,107,0.12);
+  --yellow: #F59E0B;
+  --yellow-light: #FFFBEB;
+  --blue: #2563EB;
+  --blue-light: #EFF6FF;
+  --red: #DC2626;
+  --red-light: #FEF2F2;
+  --purple: #7C3AED;
+  --purple-light: #F5F3FF;
+  --orange: #EA580C;
+  --orange-light: #FFF7ED;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* ─── HEADER ─── */
+.header {
+  background: var(--ink);
+  padding: 48px 40px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.header::before {
+  content: 'ABC';
+  position: absolute;
+  right: -20px;
+  top: -30px;
+  font-family: 'Fraunces', serif;
+  font-size: 200px;
+  font-weight: 900;
+  color: rgba(255,255,255,0.03);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.header-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 12px;
+}
+
+.header-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: clamp(28px, 5vw, 48px);
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.header-title em {
+  font-style: italic;
+  color: var(--green);
+}
+
+.header-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,0.45);
+  max-width: 520px;
+  line-height: 1.6;
+}
+
+.header-count {
+  margin-top: 24px;
+  display: flex;
+  gap: 24px;
+}
+
+.count-item {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+}
+
+.count-item strong {
+  display: block;
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 2px;
+}
+
+/* ─── LAYOUT ─── */
+.layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: calc(100vh - 200px);
+}
+
+/* ─── SIDEBAR NAV ─── */
+.sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 24px 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.nav-section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--dim);
+  padding: 16px 20px 6px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 20px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 13px;
+  color: var(--ink3);
+  border-left: 2px solid transparent;
+  text-decoration: none;
+}
+
+.nav-item:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.nav-item.active {
+  background: var(--green-light);
+  color: var(--green);
+  border-left-color: var(--green);
+  font-weight: 600;
+}
+
+.nav-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ─── MAIN CONTENT ─── */
+.main {
+  padding: 40px;
+  max-width: 860px;
+}
+
+/* ─── SEARCH ─── */
+.search-wrap {
+  margin-bottom: 36px;
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  padding: 14px 18px 14px 46px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 14px;
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  transition: border-color 0.15s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.search-input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(0,168,107,0.1);
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.search-count {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ─── CATEGORY SECTION ─── */
+.category {
+  margin-bottom: 48px;
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--border);
+}
+
+.category-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.category-name {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--ink);
+}
+
+.category-desc {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.category-count {
+  margin-left: auto;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--dim);
+}
+
+/* ─── TERM CARD ─── */
+.term-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  transition: box-shadow 0.15s;
+}
+
+.term-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+
+.term-header {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.term-name {
+  font-family: 'DM Mono', monospace;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--ink);
+  flex: 1;
+}
+
+.term-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  letter-spacing: 0.3px;
+  flex-shrink: 0;
+}
+
+.term-chevron {
+  color: var(--dim);
+  font-size: 12px;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+.term-card.open .term-chevron { transform: rotate(180deg); }
+
+.term-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.term-card.open .term-body { max-height: 600px; }
+
+.term-content {
+  padding: 0 20px 20px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+/* ─── TERM CONTENT ELEMENTS ─── */
+.analogy {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.analogy-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.analogy-text { color: var(--ink2); }
+.analogy-text strong { font-weight: 600; color: var(--ink); }
+
+.what-does {
+  margin-bottom: 12px;
+}
+
+.what-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bullet-item {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink2);
+  line-height: 1.5;
+}
+
+.bullet-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+.where-used {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: var(--green-light);
+  border-radius: 8px;
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--green);
+  font-family: 'DM Mono', monospace;
+}
+
+/* ─── BADGE COLORS ─── */
+.bg-green { background: var(--green-light); color: var(--green); }
+.bg-blue  { background: var(--blue-light);  color: var(--blue); }
+.bg-yellow{ background: var(--yellow-light);color: var(--yellow); }
+.bg-red   { background: var(--red-light);   color: var(--red); }
+.bg-purple{ background: var(--purple-light);color: var(--purple); }
+.bg-orange{ background: var(--orange-light);color: var(--orange); }
+.bg-gray  { background: var(--paper);       color: var(--ink3); }
+
+/* ─── ANALOGY COLORS ─── */
+.an-green  { background: var(--green-light); }
+.an-blue   { background: var(--blue-light); }
+.an-yellow { background: var(--yellow-light); }
+.an-purple { background: var(--purple-light); }
+.an-orange { background: var(--orange-light); }
+
+/* ─── NO RESULTS ─── */
+.no-results {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--muted);
+  display: none;
+}
+.no-results-icon { font-size: 40px; margin-bottom: 12px; }
+.no-results-text { font-size: 15px; }
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ─── ATTACK SECTION ─── */
+.attack-section {
+  margin-top: 60px;
+  padding-top: 0;
+}
+
+.attack-hero {
+  background: #0F1A14;
+  border-radius: 20px;
+  padding: 36px 32px;
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.attack-hero::before {
+  content: '⚠';
+  position: absolute;
+  right: -10px; top: -20px;
+  font-size: 160px;
+  opacity: 0.04;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.attack-hero-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #991B1B;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.attack-hero-tag::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #991B1B;
+  animation: blink-red 1.5s ease-in-out infinite;
+}
+
+@keyframes blink-red { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.attack-hero-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 26px;
+  color: #fff;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.attack-hero-title em { color: #F87171; font-style: italic; }
+
+.attack-hero-sub {
+  font-size: 14px;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.7;
+  max-width: 520px;
+}
+
+.threat-level-row {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.threat-level-card {
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid;
+  text-align: center;
+}
+
+.tl-critical { background: rgba(153,27,27,0.15); border-color: rgba(153,27,27,0.3); }
+.tl-high     { background: rgba(180,83,9,0.12);  border-color: rgba(180,83,9,0.25); }
+.tl-medium   { background: rgba(161,98,7,0.1);   border-color: rgba(161,98,7,0.2); }
+
+.tl-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.tl-critical .tl-label { color: #F87171; }
+.tl-high .tl-label     { color: #FB923C; }
+.tl-medium .tl-label   { color: #FCD34D; }
+
+.tl-count {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 28px;
+  color: #fff;
+}
+
+.tl-desc { font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 2px; }
+
+/* ─── ATTACK CARD ─── */
+.attack-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.attack-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.07); }
+
+.attack-card.critical { border-left: 4px solid #DC2626; }
+.attack-card.high     { border-left: 4px solid #EA580C; }
+.attack-card.medium   { border-left: 4px solid #D97706; }
+
+.attack-header {
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.attack-icon-wrap {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.attack-card.critical .attack-icon-wrap { background: #FEF2F2; }
+.attack-card.high     .attack-icon-wrap { background: #FFF7ED; }
+.attack-card.medium   .attack-icon-wrap { background: #FFFBEB; }
+
+.attack-meta { flex: 1; }
+
+.attack-name {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.attack-tagline {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.attack-severity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.severity-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+.sev-critical { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
+.sev-high     { background: #FFF7ED; color: #EA580C; border: 1px solid #FED7AA; }
+.sev-medium   { background: #FFFBEB; color: #D97706; border: 1px solid #FDE68A; }
+
+.attack-chevron {
+  color: var(--dim);
+  font-size: 12px;
+  margin-top: 14px;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+.attack-card.open .attack-chevron { transform: rotate(180deg); }
+
+.attack-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+.attack-card.open .attack-body { max-height: 800px; }
+
+.attack-content {
+  border-top: 1px solid var(--border);
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media(max-width:640px){ .attack-content{ grid-template-columns:1fr; } }
+
+.attack-block {
+  background: var(--paper);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.attack-block-full {
+  grid-column: 1 / -1;
+  background: var(--paper);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.attack-block-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.lbl-red    { color: #DC2626; }
+.lbl-green  { color: var(--green); }
+.lbl-orange { color: #EA580C; }
+.lbl-blue   { color: var(--blue); }
+
+.attack-bullet {
+  display: flex;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ink2);
+  margin-bottom: 7px;
+  line-height: 1.5;
+  align-items: flex-start;
+}
+
+.attack-bullet:last-child { margin-bottom: 0; }
+
+.ab-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+.ab-red    { background: #DC2626; }
+.ab-green  { background: var(--green); }
+.ab-orange { background: #EA580C; }
+
+.scenario-box {
+  background: #0F1A14;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-top: 6px;
+}
+
+.scenario-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.7;
+}
+
+.scenario-text strong { color: #F87171; }
+
+/* ─── PREVENTION CHECKLIST ─── */
+.prevention-section {
+  background: #0F1A14;
+  border-radius: 16px;
+  padding: 28px 28px 24px;
+  margin-top: 28px;
+}
+
+.prev-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.prev-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 20px;
+  font-family: 'DM Mono', monospace;
+}
+
+.checklist-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media(max-width:640px){ .checklist-grid{ grid-template-columns:1fr; } }
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.check-item:hover { background: rgba(255,255,255,0.07); }
+.check-item.checked { background: rgba(0,168,107,0.12); border-color: rgba(0,168,107,0.25); }
+
+.check-box {
+  width: 18px; height: 18px;
+  border-radius: 5px;
+  border: 2px solid rgba(255,255,255,0.2);
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  transition: all 0.15s;
+}
+
+.check-item.checked .check-box {
+  background: var(--green);
+  border-color: var(--green);
+  color: #000;
+}
+
+.check-label { font-size: 12.5px; color: rgba(255,255,255,0.55); line-height: 1.5; }
+.check-item.checked .check-label { color: rgba(255,255,255,0.8); }
+
+.check-tag {
+  margin-left: auto;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+.ctag-critical { background: rgba(220,38,38,0.2); color: #F87171; }
+.ctag-high     { background: rgba(234,88,12,0.2); color: #FB923C; }
+.ctag-medium   { background: rgba(217,119,6,0.2); color: #FCD34D; }
+
+.prev-progress {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.prev-bar-wrap {
+  flex: 1;
+  background: rgba(255,255,255,0.08);
+  border-radius: 4px;
+  height: 6px;
+  overflow: hidden;
+}
+
+.prev-bar-fill {
+  height: 100%;
+  background: var(--green);
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+.prev-bar-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  white-space: nowrap;
+}
+
+/* ─── ATTACK CATEGORY HEADER (reutiliza .category mas com cor distinta) ─── */
+.attack-cat-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #FECACA;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .main { padding: 24px 20px; }
+  .header { padding: 32px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-tag">PixGateway · Glossário Técnico</div>
+  <h1 class="header-title">Dicionário de <em>TI</em><br>para o seu projeto</h1>
+  <p class="header-sub">Cada termo que apareceu no planejamento, explicado do zero. Com analogias do dia a dia e onde cada um atua no PixGateway.</p>
+  <div class="header-count">
+    <div class="count-item"><strong id="total-count">42</strong>termos</div>
+    <div class="count-item"><strong>8</strong>categorias</div>
+    <div class="count-item"><strong>1</strong>projeto</div>
+  </div>
+</div>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="nav-section-label">Categorias</div>
+    <a class="nav-item active" href="#stack" onclick="setActive(this)">
+      <span class="nav-dot" style="background:#2563EB"></span> Stack & Linguagens
+    </a>
+    <a class="nav-item" href="#infra" onclick="setActive(this)">
+      <span class="nav-dot" style="background:#7C3AED"></span> Infraestrutura
+    </a>
+    <a class="nav-item" href="#banco" onclick="setActive(this)">
+      <span class="nav-dot" style="background:#EA580C"></span> Banco de Dados
+    </a>
+    <a class="nav-item" href="#api" onclick="setActive(this)">
+      <span class="nav-dot" style="background:#00A86B"></span> API & Comunicação
+    </a>
+    <a class="nav-item" href="#seguranca" onclick="setActive(this)">
+      <span class="nav-dot" style="background:#DC2626"></span> Segurança
+    </a>
+    <a class="nav-item" href="#agentes" onclick="setActive(this)">
+      <span class="nav-dot" style="background:#F59E0B"></span> Agentes & IA
+    </a>
+    <a class="nav-item" href="#frontend" onclick="setActive(this)">
+      <span class="nav-dot" style="background:#0891B2"></span> Frontend
+    </a>
+    <a class="nav-item" href="#conceitos" onclick="setActive(this)">
+      <span class="nav-dot" style="background:#4B5563"></span> Conceitos Gerais
+    </a>
+    <div class="nav-section-label" style="margin-top:8px">Ameaças</div>
+    <a class="nav-item" href="#ataques" onclick="setActive(this)" style="border-left-color:transparent">
+      <span class="nav-dot" style="background:#991B1B"></span> Ataques & Prevenção
+    </a>
+  </nav>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- SEARCH -->
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" type="text" placeholder="Buscar termo..." oninput="buscar(this.value)">
+      <span class="search-count" id="search-count"></span>
+    </div>
+
+    <div id="no-results" class="no-results">
+      <div class="no-results-icon">🤷</div>
+      <div class="no-results-text">Nenhum termo encontrado</div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         CATEGORIA 1: STACK & LINGUAGENS
+    ══════════════════════════════════════ -->
+    <div class="category" id="stack">
+      <div class="category-header">
+        <div class="category-icon" style="background:#EFF6FF">💻</div>
+        <div>
+          <div class="category-name">Stack & Linguagens</div>
+          <div class="category-desc">As ferramentas e idiomas que o código fala</div>
+        </div>
+        <div class="category-count">8 termos</div>
+      </div>
+
+      <!-- Node.js -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">Node.js</span>
+          <span class="term-badge bg-blue">Backend</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-blue"><span class="analogy-icon">🏭</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é a fábrica onde o trabalho pesado acontece. Recebe pedidos, processa e devolve respostas — tudo nos bastidores, o cliente não vê.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Roda JavaScript no servidor (não só no navegador)</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Processa requisições de pagamento, acessa o banco, chama a API da Woovi</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>É a "cozinha" do seu sistema — o cliente só vê o prato pronto</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: é o servidor backend que cria cobranças e recebe webhooks</div>
+        </div></div>
+      </div>
+
+      <!-- Express -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">Express</span>
+          <span class="term-badge bg-blue">Backend</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-blue"><span class="analogy-icon">🚦</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é o gerente de tráfego do Node.js. Quando chega uma requisição, o Express decide quem vai atender e como.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Define as "rotas": o que acontece quando alguém acessa /api/charge ou /api/webhook</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Aplica regras antes de processar (segurança, autenticação)</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Simplifica o Node.js — sem ele, tudo seria muito mais trabalhoso</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: organiza os endpoints da API de pagamento</div>
+        </div></div>
+      </div>
+
+      <!-- JavaScript -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">JavaScript</span>
+          <span class="term-badge bg-yellow">Linguagem</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-yellow"><span class="analogy-icon">🗣️</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é o idioma que o projeto inteiro fala — tanto no servidor (Node.js) quanto no navegador do cliente (React).</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Linguagem de programação usada em todo o PixGateway</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Vantagem: um só idioma no backend e no frontend</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Os agentes do Claude Code escrevem nessa linguagem</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: usado em 100% do código — backend, frontend e scripts</div>
+        </div></div>
+      </div>
+
+      <!-- React -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">React</span>
+          <span class="term-badge bg-blue">Frontend</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-blue"><span class="analogy-icon">🧩</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é uma caixa de LEGO para telas. Você monta a interface do cliente juntando peças (componentes) reutilizáveis.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Constrói a interface visual que o cliente vê no navegador</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Atualiza a tela automaticamente sem recarregar a página (ex: status "Pago!" aparece sozinho)</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Cada parte da tela é um "componente" independente</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: monta a tela de pagamento do cliente com QR Code e timer</div>
+        </div></div>
+      </div>
+
+      <!-- Vite -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">Vite</span>
+          <span class="term-badge bg-yellow">Ferramenta</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-yellow"><span class="analogy-icon">⚡</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é a prensa gráfica do frontend. Pega todo o código React e "imprime" em arquivos que o navegador entende.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Serve o frontend durante o desenvolvimento (você vê mudanças instantaneamente)</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Empacota tudo em arquivos otimizados para publicar no Vercel</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Muito mais rápido que ferramentas antigas</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: ferramenta de desenvolvimento do frontend React</div>
+        </div></div>
+      </div>
+
+      <!-- npm -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">npm / package.json</span>
+          <span class="term-badge bg-gray">Ferramenta</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-green"><span class="analogy-icon">🛒</span>
+            <div class="analogy-text"><strong>Analogia:</strong> npm é o supermercado de código. O package.json é a lista de compras — tudo que o projeto precisa para funcionar está listado ali.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>npm install: baixa todas as dependências da lista</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>package.json: arquivo que lista as "ferramentas" que o projeto usa (Express, Woovi SDK etc)</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Qualquer pessoa pode recriar o projeto rodando só npm install</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: gerencia as dependências do backend e do frontend</div>
+        </div></div>
+      </div>
+
+      <!-- TypeScript -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">CommonJS (require/module.exports)</span>
+          <span class="term-badge bg-gray">Padrão de código</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-yellow"><span class="analogy-icon">📦</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é a forma como os arquivos de código se "emprestam" funções. Um arquivo "exporta" algo, o outro "importa" e usa.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span><code>require('express')</code> = "traga o Express para cá"</div>
+              <div class="bullet-item"><span class="bullet-dot"></span><code>module.exports = função</code> = "disponibilize esta função para outros arquivos"</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>É o padrão nativo do Node.js</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: forma como o backend organiza e compartilha código entre arquivos</div>
+        </div></div>
+      </div>
+
+      <!-- Async/Await -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">async / await</span>
+          <span class="term-badge bg-blue">Conceito de código</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-blue"><span class="analogy-icon">⏳</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é como fazer um pedido no iFood e continuar usando o celular enquanto espera. O código não "trava" esperando uma resposta da Woovi — ele faz outra coisa e volta quando a resposta chegar.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>async: marca uma função que vai "esperar" por algo</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>await: pausa a função apenas naquele ponto, sem travar todo o sistema</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Essencial para chamadas de API e banco de dados</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: todo código que chama a Woovi ou o Supabase usa async/await</div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         CATEGORIA 2: INFRAESTRUTURA
+    ══════════════════════════════════════ -->
+    <div class="category" id="infra">
+      <div class="category-header">
+        <div class="category-icon" style="background:#F5F3FF">☁️</div>
+        <div>
+          <div class="category-name">Infraestrutura</div>
+          <div class="category-desc">Onde o projeto vive e como é publicado</div>
+        </div>
+        <div class="category-count">6 termos</div>
+      </div>
+
+      <!-- Railway -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">Railway</span>
+          <span class="term-badge bg-purple">Servidor</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-purple"><span class="analogy-icon">🏠</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é o apartamento alugado onde o seu backend mora. Você só precisa "mudar" o código para lá — a manutenção do prédio fica com eles.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Hospeda o servidor Node.js na internet</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Faz o deploy automático quando você envia código novo pelo GitHub</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Inclui SSL (cadeado de segurança), logs e variáveis de ambiente</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: onde o backend roda em produção (~$5/mês)</div>
+        </div></div>
+      </div>
+
+      <!-- Vercel -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">Vercel</span>
+          <span class="term-badge bg-gray">Hospedagem Frontend</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-green"><span class="analogy-icon">🖼️</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é a vitrine da loja. O Railway guarda os produtos (backend), o Vercel exibe a vitrine para o cliente (frontend).</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Publica o frontend React na internet</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Deploy automático via GitHub (gratuito para projetos pequenos)</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>CDN global: carrega rápido em qualquer parte do Brasil</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: hospeda a tela de pagamento do cliente (gratuito)</div>
+        </div></div>
+      </div>
+
+      <!-- GitHub -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">GitHub</span>
+          <span class="term-badge bg-gray">Repositório</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-yellow"><span class="analogy-icon">📚</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é a biblioteca onde o código fica guardado e versionado. Cada mudança fica registrada — você pode voltar no tempo se algo der errado.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Guarda todo o código do projeto na nuvem</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Histórico de todas as alterações feitas</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Railway e Vercel leem daqui para fazer o deploy automático</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: repositório central — Railway e Vercel publicam a partir daqui</div>
+        </div></div>
+      </div>
+
+      <!-- Deploy -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">Deploy</span>
+          <span class="term-badge bg-green">Conceito</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-green"><span class="analogy-icon">🚀</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é o momento em que o código sai do computador e vai para a internet — como abrir as portas da loja.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Publica uma nova versão do sistema na internet</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>No Railway/Vercel acontece automaticamente ao fazer git push</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Processo: código novo → GitHub → Railway/Vercel → internet</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: cada atualização no código gera um deploy automático</div>
+        </div></div>
+      </div>
+
+      <!-- HTTPS / SSL -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">HTTPS / SSL</span>
+          <span class="term-badge bg-red">Segurança</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-blue"><span class="analogy-icon">🔒</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é o envelope lacrado. Sem HTTPS os dados viajam em cartão postal — qualquer um pode ler. Com HTTPS viajam dentro de um cofre.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Criptografa tudo que trafega entre o cliente e o servidor</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>É o "cadeado" que aparece no navegador (https://)</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Obrigatório — a Woovi só envia webhooks para URLs com HTTPS</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: Railway e Vercel configuram automaticamente. Sem ele os webhooks não chegam.</div>
+        </div></div>
+      </div>
+
+      <!-- Variáveis de Ambiente -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">.env / Variáveis de Ambiente</span>
+          <span class="term-badge bg-red">Segurança</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-purple"><span class="analogy-icon">🔑</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é o cofre de senhas do sistema. As chaves de API, senhas do banco e secrets ficam guardados aqui — nunca escritos diretamente no código.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Arquivo .env: guarda informações sensíveis no computador local</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>No Railway: as mesmas variáveis ficam no painel seguro deles</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Nunca vai para o GitHub — o .gitignore bloqueia</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: guarda WOOVI_APP_ID, JWT_SECRET e chaves do Supabase</div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         CATEGORIA 3: BANCO DE DADOS
+    ══════════════════════════════════════ -->
+    <div class="category" id="banco">
+      <div class="category-header">
+        <div class="category-icon" style="background:#FFF7ED">🗄️</div>
+        <div>
+          <div class="category-name">Banco de Dados</div>
+          <div class="category-desc">Onde as informações são guardadas</div>
+        </div>
+        <div class="category-count">5 termos</div>
+      </div>
+
+      <!-- Supabase -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">Supabase</span>
+          <span class="term-badge bg-orange">Banco gerenciado</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-orange"><span class="analogy-icon">📋</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é o Excel na nuvem com superpoderes. Guarda todas as cobranças, clientes e eventos — e você tem um painel visual para visualizar tudo.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Banco de dados PostgreSQL gerenciado (sem configurar servidor)</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Painel visual para ver as tabelas como planilhas</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Backup automático, gratuito até 500MB</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: guarda cobranças, clientes, eventos de webhook</div>
+        </div></div>
+      </div>
+
+      <!-- PostgreSQL -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">PostgreSQL</span>
+          <span class="term-badge bg-orange">Banco de dados</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-orange"><span class="analogy-icon">🗂️</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é o tipo de arquivo usado pelo Supabase. Como um formato de planilha (.xlsx) — o PostgreSQL é o "formato" do banco de dados.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Armazena dados em tabelas (como planilhas) com relações entre elas</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Muito confiável — usado por empresas grandes do mundo todo</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>No projeto, o Supabase cuida dele para você</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: o "motor" por baixo do Supabase</div>
+        </div></div>
+      </div>
+
+      <!-- Migration -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">Migration (SQL)</span>
+          <span class="term-badge bg-orange">Banco de dados</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-orange"><span class="analogy-icon">🏗️</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é a planta da obra. Antes de guardar dados, você precisa construir as "gavetas" (tabelas). A migration é o arquivo que diz ao banco como criar essas gavetas.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Cria a estrutura do banco: tabelas, colunas e seus tipos</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Fica salva em arquivo .sql — qualquer pessoa pode recriar o banco</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Exemplo: cria a tabela "charges" com colunas txid, valor, status</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: o agente-db cria as tabelas charges, customers, webhook_events</div>
+        </div></div>
+      </div>
+
+      <!-- RLS -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">RLS — Row Level Security</span>
+          <span class="term-badge bg-red">Segurança do banco</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-purple"><span class="analogy-icon">🚪</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é o porteiro do banco de dados. Mesmo que alguém tente acessar os dados diretamente, o porteiro barra quem não tem a chave certa.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Define quem pode ler ou escrever em cada tabela</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>No projeto: só o backend (com a service key) acessa o banco</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>O frontend nunca acessa o banco diretamente — vai sempre pelo backend</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: impede acesso direto ao banco sem passar pelo servidor</div>
+        </div></div>
+      </div>
+
+      <!-- Query parametrizada -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">Query Parametrizada</span>
+          <span class="term-badge bg-red">Segurança</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-purple"><span class="analogy-icon">💉</span>
+            <div class="analogy-text"><strong>Analogia:</strong> protege contra "SQL Injection" — o ataque onde alguém digita código malicioso no campo de nome e tenta hackear o banco. Query parametrizada torna isso impossível.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Separa o código SQL dos dados do usuário</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>O banco trata o input do usuário sempre como "dado", nunca como "código"</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>O SDK do Supabase já faz isso automaticamente</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: toda consulta ao Supabase usa parâmetros — nunca concatenação de texto</div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         CATEGORIA 4: API & COMUNICAÇÃO
+    ══════════════════════════════════════ -->
+    <div class="category" id="api">
+      <div class="category-header">
+        <div class="category-icon" style="background:#E8F7F1">🔌</div>
+        <div>
+          <div class="category-name">API & Comunicação</div>
+          <div class="category-desc">Como as partes do sistema se comunicam</div>
+        </div>
+        <div class="category-count">6 termos</div>
+      </div>
+
+      <!-- API -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">API (Application Programming Interface)</span>
+          <span class="term-badge bg-green">Fundamento</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-green"><span class="analogy-icon">🧑‍🍳</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é o cardápio do restaurante. Você não entra na cozinha — pede pelo cardápio (API). A Woovi tem um cardápio de serviços Pix que você "pede" usando a API deles.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Interface que permite dois sistemas conversarem</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Você manda um pedido (request) e recebe uma resposta (response)</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Tudo no PixGateway usa APIs: Woovi API, Supabase API, sua própria API</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: o backend chama a API da Woovi para criar cobranças Pix</div>
+        </div></div>
+      </div>
+
+      <!-- Endpoint -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">Endpoint</span>
+          <span class="term-badge bg-green">API</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-green"><span class="analogy-icon">🚪</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é cada porta de entrada do sistema. /api/charge é a porta para criar cobranças. /api/webhook/pix é a porta onde a Woovi bate quando o pagamento chega.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>É uma URL específica que faz uma coisa específica</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>POST /api/charge → cria uma cobrança</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>GET /api/charge/:id → busca o status de uma cobrança</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: 4 endpoints principais — charge, webhook, status e auth</div>
+        </div></div>
+      </div>
+
+      <!-- Webhook -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">Webhook</span>
+          <span class="term-badge bg-green">Comunicação</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-green"><span class="analogy-icon">🔔</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é a campainha da sua porta. Em vez de você ficar abrindo a janela para ver se o pedido chegou, o motoboy toca a campainha quando chega. A Woovi "toca a campainha" do seu sistema quando o Pix é pago.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>A Woovi envia uma notificação automática para o seu backend quando algo acontece</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Eventos: CHARGE_COMPLETED (pago), CHARGE_EXPIRED (expirou)</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Sem webhook, você teria que ficar perguntando "já pagou?" a cada segundo</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: é como o sistema descobre que um Pix foi pago e atualiza o status</div>
+        </div></div>
+      </div>
+
+      <!-- Polling -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">Polling</span>
+          <span class="term-badge bg-blue">Frontend</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-blue"><span class="analogy-icon">👀</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é a criança no banco de trás perguntando "chegamos?" a cada 3 segundos. O frontend pergunta ao backend "o Pix foi pago?" a cada 3 segundos até receber a confirmação.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Frontend consulta o backend repetidamente em intervalos fixos</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Quando status muda para PAID, a tela atualiza automaticamente</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>A cada 3 segundos: GET /api/charge/:txid → verificar status</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: o hook useChargeStatus faz polling a cada 3s na tela do cliente</div>
+        </div></div>
+      </div>
+
+      <!-- SDK -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">SDK (Software Development Kit)</span>
+          <span class="term-badge bg-green">Ferramenta</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-green"><span class="analogy-icon">🧰</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é o kit de ferramentas que a Woovi entrega para você usar a API deles mais fácil. Em vez de você construir tudo do zero, eles já deram o martelo, o parafuso e a chave inglesa.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Biblioteca pronta que simplifica o uso de uma API</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>woovi-nodejs-sdk: código pronto para chamar a API Woovi em Node.js</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Sem o SDK você escreveria muito mais código manualmente</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: woovi-nodejs-sdk é instalado no backend para criar cobranças</div>
+        </div></div>
+      </div>
+
+      <!-- JWT -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">JWT (JSON Web Token)</span>
+          <span class="term-badge bg-red">Autenticação</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-purple"><span class="analogy-icon">🎫</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é o crachá de acesso. Você faz login uma vez, recebe um crachá (token) e usa esse crachá para entrar em todas as áreas autorizadas sem logar de novo.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Token digital gerado após o login que prova quem você é</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Enviado em cada requisição no header Authorization</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Expira em 8 horas — depois precisa fazer login de novo</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: protege o endpoint de criar cobranças — só admin logado cria cobrança</div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         CATEGORIA 5: SEGURANÇA
+    ══════════════════════════════════════ -->
+    <div class="category" id="seguranca">
+      <div class="category-header">
+        <div class="category-icon" style="background:#FEF2F2">🛡️</div>
+        <div>
+          <div class="category-name">Segurança</div>
+          <div class="category-desc">Como o sistema se protege de ataques</div>
+        </div>
+        <div class="category-count">5 termos</div>
+      </div>
+
+      <!-- HMAC -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">HMAC (Assinatura Digital)</span>
+          <span class="term-badge bg-red">Segurança crítica</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-purple"><span class="analogy-icon">🖊️</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é a assinatura reconhecida em cartório. Quando a Woovi envia um webhook, ela assina a mensagem. Seu servidor verifica se a assinatura é da Woovi de verdade — não de um hacker fingindo ser a Woovi.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Gera um código único baseado no conteúdo da mensagem + um segredo compartilhado</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Se o conteúdo mudar, a assinatura muda — fraude detectada</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Sem isso, qualquer pessoa poderia fingir que um Pix foi pago</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: valida toda mensagem recebida no /api/webhook/pix antes de processar</div>
+        </div></div>
+      </div>
+
+      <!-- Replay Attack -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">Replay Attack</span>
+          <span class="term-badge bg-red">Tipo de ataque</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-purple"><span class="analogy-icon">🔁</span>
+            <div class="analogy-text"><strong>Analogia:</strong> alguém grava o áudio do porteiro da boate dizendo "pode entrar" e fica tocando de novo toda vez que quer entrar de graça. No sistema: captura um webhook legítimo e envia de novo para confirmar pagamentos falsos.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Atacante re-envia um evento já processado para acionar o sistema duas vezes</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Defesa: guardar o ID de cada evento no banco e rejeitar duplicatas</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Tabela webhook_events existe exatamente para isso</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: o agente-webhook verifica event_id antes de processar qualquer evento</div>
+        </div></div>
+      </div>
+
+      <!-- Rate Limiting -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">Rate Limiting</span>
+          <span class="term-badge bg-red">Proteção</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-orange"><span class="analogy-icon">🚧</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é o segurança da boate que barra quem tenta entrar mais de 20 vezes em 15 minutos. Impede ataques de força bruta e abuso da API.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Limita quantas requisições um IP pode fazer por período</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Quando excede: retorna erro 429 (Too Many Requests)</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Protege contra bots e abuso da conta Woovi</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: máximo 20 cobranças por IP a cada 15 minutos</div>
+        </div></div>
+      </div>
+
+      <!-- CORS -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">CORS</span>
+          <span class="term-badge bg-red">Proteção</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-orange"><span class="analogy-icon">🏠</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é a lista de visitantes autorizados. Só o seu frontend pode chamar a sua API — um site estranho tentando fazer isso é bloqueado automaticamente.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Define quais origens (domínios) podem chamar sua API</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Whitelist: só seu frontend em Vercel tem acesso</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Sites de terceiros tentando usar sua API recebem erro</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: configurado no Express para aceitar só requisições do frontend no Vercel</div>
+        </div></div>
+      </div>
+
+      <!-- Helmet -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">Helmet.js</span>
+          <span class="term-badge bg-red">Proteção</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-purple"><span class="analogy-icon">⛑️</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é o capacete automático. Adiciona uma linha de código e ele configura dezenas de proteções de segurança no servidor sem você precisar entender cada uma.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Adiciona headers de segurança HTTP automaticamente</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Protege contra ataques comuns: clickjacking, XSS, sniffing</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Instala com npm, ativa com uma linha: app.use(helmet())</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: primeira linha de defesa do servidor Express</div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         CATEGORIA 6: AGENTES & IA
+    ══════════════════════════════════════ -->
+    <div class="category" id="agentes">
+      <div class="category-header">
+        <div class="category-icon" style="background:#FFFBEB">🤖</div>
+        <div>
+          <div class="category-name">Agentes & IA</div>
+          <div class="category-desc">Como a IA constrói o projeto por você</div>
+        </div>
+        <div class="category-count">4 termos</div>
+      </div>
+
+      <!-- Claude Code -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">Claude Code</span>
+          <span class="term-badge bg-yellow">IA</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-yellow"><span class="analogy-icon">👷</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é o mestre de obras que realmente pega na ferramenta. Diferente de um assistente que só dá instruções, o Claude Code escreve código, roda comandos, lê erros e corrige — tudo no seu computador.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>IA da Anthropic que opera no terminal do computador</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Cria arquivos, instala dependências, roda testes e corrige erros</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Lê os arquivos CLAUDE.md para entender o contexto do projeto</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: ferramenta principal de desenvolvimento — substitui horas de digitação manual</div>
+        </div></div>
+      </div>
+
+      <!-- CLAUDE.md -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">CLAUDE.md</span>
+          <span class="term-badge bg-yellow">Configuração IA</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-yellow"><span class="analogy-icon">📖</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é o manual de integração que você dá para o funcionário no primeiro dia. Contém as regras da empresa, a stack usada e o que nunca deve ser feito. O Claude Code lê esse arquivo sempre que abre o projeto.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Arquivo de texto que define contexto, regras e estrutura para o Claude Code</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Lido automaticamente a cada sessão — agentes sempre partem dele</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Existe um na raiz, um no /backend e um no /frontend — cada um com seu escopo</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: 3 arquivos CLAUDE.md controlam o comportamento de cada agente</div>
+        </div></div>
+      </div>
+
+      <!-- Orquestrador -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">Agente Orquestrador</span>
+          <span class="term-badge bg-yellow">IA</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-yellow"><span class="analogy-icon">🎯</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é o diretor de obra. Não bate prego — coordena quem faz o quê, em que ordem, e só libera a próxima etapa quando a anterior passou na inspeção.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Lê o planejamento e divide em etapas sequenciais</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Delega cada etapa para o agente especializado correto</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Só avança se os testes da etapa anterior passaram</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: controla as 6 etapas da Fase 1 — scaffold, DB, backend, webhook, frontend, QA</div>
+        </div></div>
+      </div>
+
+      <!-- Subagentes -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">Subagentes Especializados</span>
+          <span class="term-badge bg-yellow">IA</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-yellow"><span class="analogy-icon">👨‍🔧</span>
+            <div class="analogy-text"><strong>Analogia:</strong> são os especialistas da obra — o eletricista, o encanador, o pedreiro. Cada um sabe tudo sobre sua área e não interfere na área do outro.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>agente-backend: cuida da API e segurança</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>agente-db: cria e mantém o banco de dados</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>agente-webhook: lida com eventos da Woovi</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>agente-frontend: constrói a tela do cliente</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>agente-qa: testa tudo e valida segurança</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: 5 subagentes, cada um com seu prompt e escopo definido</div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         CATEGORIA 7: FRONTEND
+    ══════════════════════════════════════ -->
+    <div class="category" id="frontend">
+      <div class="category-header">
+        <div class="category-icon" style="background:#EFF6FF">🖥️</div>
+        <div>
+          <div class="category-name">Frontend</div>
+          <div class="category-desc">O que o cliente vê e como a tela funciona</div>
+        </div>
+        <div class="category-count">4 termos</div>
+      </div>
+
+      <!-- Componente -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">Componente (React)</span>
+          <span class="term-badge bg-blue">Frontend</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-blue"><span class="analogy-icon">🧱</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é um bloco de LEGO reutilizável. O botão "Copiar código" é um componente — você cria uma vez e usa em qualquer lugar sem reescrever.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Pedaço de interface encapsulado e reutilizável</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Exemplos: QRCode.jsx, Timer.jsx, StatusBadge.jsx</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>A página de pagamento é um componente que usa vários outros componentes</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: tela do cliente montada com componentes de QR, timer e status</div>
+        </div></div>
+      </div>
+
+      <!-- Hook -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">Hook (React)</span>
+          <span class="term-badge bg-blue">Frontend</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-blue"><span class="analogy-icon">🪝</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é uma função especial que "gruda" em um componente e fica monitorando algo — como um assistente que fica de olho no status do Pix e avisa quando mudar.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>useChargeStatus: fica perguntando ao backend se o Pix foi pago</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>useCountdown: conta regressivamente o tempo até expirar</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Nomes sempre começam com "use" — convenção do React</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: 2 hooks principais — polling de status e countdown timer</div>
+        </div></div>
+      </div>
+
+      <!-- Estado -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">Estado (State)</span>
+          <span class="term-badge bg-blue">Frontend</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-blue"><span class="analogy-icon">💡</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é a "memória de curto prazo" da tela. O estado guarda "o Pix está pendente" — quando muda para "pago", a tela redesenha automaticamente sem você fazer nada.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Dado que quando muda, a tela atualiza sozinha</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Estados da tela de pagamento: PENDING → PAID ou EXPIRED</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>React monitora o estado e redesenha só o que mudou</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: controla qual tela mostrar — aguardando, pago ou expirado</div>
+        </div></div>
+      </div>
+
+      <!-- CDN -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">CDN (Content Delivery Network)</span>
+          <span class="term-badge bg-blue">Performance</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-blue"><span class="analogy-icon">🏪</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é ter um depósito em cada cidade. Em vez de mandar o produto de São Paulo para Manaus toda vez, tem um depósito em Manaus. A tela carrega do servidor mais próximo do cliente.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Distribui os arquivos do frontend em servidores espalhados pelo Brasil</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>O cliente carrega do servidor mais próximo — mais rápido</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>O Vercel inclui CDN automaticamente</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: Vercel usa CDN para a tela de pagamento carregar rápido em todo o Brasil</div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         CATEGORIA 8: CONCEITOS GERAIS
+    ══════════════════════════════════════ -->
+    <div class="category" id="conceitos">
+      <div class="category-header">
+        <div class="category-icon" style="background:#F9FAFB">📚</div>
+        <div>
+          <div class="category-name">Conceitos Gerais</div>
+          <div class="category-desc">Termos que aparecem em qualquer projeto de TI</div>
+        </div>
+        <div class="category-count">4 termos</div>
+      </div>
+
+      <!-- Backend / Frontend -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">Backend vs Frontend</span>
+          <span class="term-badge bg-gray">Conceito</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-green"><span class="analogy-icon">🏪</span>
+            <div class="analogy-text"><strong>Analogia:</strong> Frontend é a loja (o que o cliente vê e toca). Backend é o depósito e escritório (onde o estoque e as contas ficam — ninguém do público acessa).</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Frontend: React rodando no navegador do cliente — QR code, timer, status</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Backend: Node.js rodando no Railway — cria cobrança, acessa banco, chama Woovi</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Eles se comunicam via API (o frontend pede, o backend responde)</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: dois projetos separados — /frontend no Vercel, /backend no Railway</div>
+        </div></div>
+      </div>
+
+      <!-- Sandbox -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">Sandbox</span>
+          <span class="term-badge bg-yellow">Ambiente</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-yellow"><span class="analogy-icon">🧪</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é o simulador de voo. Você treina sem risco de cair de verdade. O sandbox da Woovi simula pagamentos Pix reais sem movimentar dinheiro real.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Ambiente de testes separado do ambiente real (produção)</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Você pode simular pagamentos sem cobrar ninguém</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Tem chaves diferentes: sandbox key ≠ production key</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: toda a Fase 1 é desenvolvida e testada no sandbox Woovi</div>
+        </div></div>
+      </div>
+
+      <!-- Idempotência -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">Idempotência</span>
+          <span class="term-badge bg-gray">Conceito</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-green"><span class="analogy-icon">🔘</span>
+            <div class="analogy-text"><strong>Analogia:</strong> é como o botão do elevador — pode apertar 10 vezes que ele só vai chamar uma vez. Uma operação idempotente executada múltiplas vezes tem o mesmo resultado que executada uma vez.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>Garante que processar o mesmo evento duas vezes não causa efeito duplo</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Essencial em webhooks: a Woovi pode reenviar um evento se não receber resposta</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>Implementado guardando o ID do evento processado no banco</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: protege contra cobrar duas vezes pelo mesmo Pix</div>
+        </div></div>
+      </div>
+
+      <!-- Git / git push -->
+      <div class="term-card" onclick="toggle(this)">
+        <div class="term-header">
+          <span class="term-name">Git / git push</span>
+          <span class="term-badge bg-gray">Versionamento</span>
+          <span class="term-chevron">▾</span>
+        </div>
+        <div class="term-body"><div class="term-content">
+          <div class="analogy an-yellow"><span class="analogy-icon">📸</span>
+            <div class="analogy-text"><strong>Analogia:</strong> Git é a máquina do tempo do código. Cada "commit" é uma foto do projeto. Se algo quebrar, você volta para a foto anterior. O "push" envia as fotos para o GitHub.</div>
+          </div>
+          <div class="what-does">
+            <div class="what-label">O que faz</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span>git commit: salva uma versão do código localmente</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>git push: envia para o GitHub — dispara o deploy automático</div>
+              <div class="bullet-item"><span class="bullet-dot"></span>O Claude Code faz commits automaticamente após cada etapa</div>
+            </div>
+          </div>
+          <div class="where-used">📍 No PixGateway: cada etapa concluída pelo agente gera um commit + deploy automático</div>
+        </div></div>
+      </div>
+
+    </div>
+    <!-- ══════════════════════════════════════
+         SEÇÃO: ATAQUES & PREVENÇÃO
+    ══════════════════════════════════════ -->
+    <div class="attack-section" id="ataques">
+
+      <!-- HERO -->
+      <div class="attack-hero">
+        <div class="attack-hero-tag">Segurança Avançada · PixGateway</div>
+        <div class="attack-hero-title">Ataques Hackers,<br>Crimes Cibernéticos & <em>Prevenção</em></div>
+        <div class="attack-hero-sub">Tudo que pode ser usado contra o seu gateway — explicado sem jargão, com o que fazer em cada caso. Foco total no contexto do PixGateway.</div>
+        <div class="threat-level-row">
+          <div class="threat-level-card tl-critical">
+            <div class="tl-label">Crítico</div>
+            <div class="tl-count">4</div>
+            <div class="tl-desc">ataques identificados</div>
+          </div>
+          <div class="threat-level-card tl-high">
+            <div class="tl-label">Alto</div>
+            <div class="tl-count">4</div>
+            <div class="tl-desc">ataques identificados</div>
+          </div>
+          <div class="threat-level-card tl-medium">
+            <div class="tl-label">Médio</div>
+            <div class="tl-count">3</div>
+            <div class="tl-desc">ataques identificados</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HEADER DA CATEGORIA -->
+      <div class="attack-cat-header">
+        <div class="category-icon" style="background:#FEF2F2">🔴</div>
+        <div>
+          <div class="category-name" style="color:#DC2626">Ataques Críticos</div>
+          <div class="category-desc">Podem causar prejuízo financeiro direto ou comprometer o sistema inteiro</div>
+        </div>
+      </div>
+
+      <!-- 1. WEBHOOK SPOOFING -->
+      <div class="attack-card critical" onclick="toggleAttack(this)">
+        <div class="attack-header">
+          <div class="attack-icon-wrap">🎭</div>
+          <div class="attack-meta">
+            <div class="attack-name">Webhook Spoofing (Falsificação de Evento)</div>
+            <div class="attack-tagline">Hacker envia um POST falso para /api/webhook/pix fingindo ser a Woovi confirmando um pagamento que nunca aconteceu</div>
+          </div>
+          <div class="attack-severity">
+            <span class="severity-badge sev-critical">CRÍTICO</span>
+          </div>
+          <span class="attack-chevron">▾</span>
+        </div>
+        <div class="attack-body"><div class="attack-content">
+          <div class="attack-block">
+            <div class="attack-block-label lbl-red">Como o ataque funciona</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Hacker descobre a URL do seu webhook (não é difícil — está pública)</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Envia um POST com JSON: {"event":"CHARGE_COMPLETED","charge":{"correlationID":"pedido-real-123"}}</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Se o sistema não validar a origem, marca o pedido como pago sem dinheiro ter entrado</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Resultado: produto/serviço liberado sem pagamento real</div>
+          </div>
+          <div class="attack-block">
+            <div class="attack-block-label lbl-green">Como o PixGateway se protege</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>Validação HMAC obrigatória: toda mensagem recebida tem assinatura criptográfica da Woovi</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>O hacker não conhece o WOOVI_WEBHOOK_SECRET — a assinatura não bate, a mensagem é rejeitada com 401</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>Comparação feita com crypto.timingSafeEqual (imune a timing attacks)</div>
+          </div>
+          <div class="attack-block-full">
+            <div class="attack-block-label lbl-orange">Cenário real de ataque</div>
+            <div class="scenario-box">
+              <div class="scenario-text">Atacante cria uma conta no seu gateway, gera um pedido de R$ 5.000, anota o txid — mas não paga. Descobre a URL do webhook via engenharia reversa do frontend ou teste manual. Envia POST falsificado com o txid daquele pedido. Sistema sem HMAC libera o pedido. <strong>Prejuízo: R$ 5.000.</strong> Com HMAC: bloqueado automaticamente.</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- 2. REPLAY ATTACK -->
+      <div class="attack-card critical" onclick="toggleAttack(this)">
+        <div class="attack-header">
+          <div class="attack-icon-wrap">🔁</div>
+          <div class="attack-meta">
+            <div class="attack-name">Replay Attack (Reutilização de Evento Legítimo)</div>
+            <div class="attack-tagline">Hacker captura um webhook real e válido da Woovi e o reenvia múltiplas vezes para acionar o sistema várias vezes</div>
+          </div>
+          <div class="attack-severity">
+            <span class="severity-badge sev-critical">CRÍTICO</span>
+          </div>
+          <span class="attack-chevron">▾</span>
+        </div>
+        <div class="attack-body"><div class="attack-content">
+          <div class="attack-block">
+            <div class="attack-block-label lbl-red">Como o ataque funciona</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Hacker consegue interceptar (man-in-the-middle) um webhook legítimo com HMAC válido</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Reenvia o mesmo evento 10, 100 ou 1000 vezes</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Sistema sem proteção processa cada envio como novo pagamento</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Exemplo: pedido de R$ 100 processado 100 vezes = crédito de R$ 10.000</div>
+          </div>
+          <div class="attack-block">
+            <div class="attack-block-label lbl-green">Como o PixGateway se protege</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>Tabela webhook_events guarda o ID único de cada evento processado</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>Antes de processar qualquer evento: verificar se event_id já existe no banco</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>Se já existe: retorna 200 para a Woovi mas ignora o processamento</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>Segundo envio do mesmo evento = zero efeito no sistema</div>
+          </div>
+          <div class="attack-block-full">
+            <div class="attack-block-label lbl-orange">Por que retornar 200 mesmo bloqueando?</div>
+            <div class="scenario-box">
+              <div class="scenario-text">A Woovi reenvia webhooks automaticamente se não receber resposta 200 — é o comportamento padrão deles para garantir entrega. Se você retornar 4xx ou 5xx, eles tentam de novo. <strong>O 200 é para a Woovi, o bloqueio é interno.</strong> Nada é processado duas vezes, mas a Woovi para de tentar.</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- 3. API KEY LEAK -->
+      <div class="attack-card critical" onclick="toggleAttack(this)">
+        <div class="attack-header">
+          <div class="attack-icon-wrap">🔑</div>
+          <div class="attack-meta">
+            <div class="attack-name">Vazamento de API Key (Exposição de Credencial)</div>
+            <div class="attack-tagline">Chave da Woovi exposta no código, GitHub ou logs — hacker cria cobranças, acessa dados ou drena saldo em seu nome</div>
+          </div>
+          <div class="attack-severity">
+            <span class="severity-badge sev-critical">CRÍTICO</span>
+          </div>
+          <span class="attack-chevron">▾</span>
+        </div>
+        <div class="attack-body"><div class="attack-content">
+          <div class="attack-block">
+            <div class="attack-block-label lbl-red">Formas comuns de vazamento</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Commitar o arquivo .env no GitHub acidentalmente (acontece muito)</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Colocar a chave diretamente no código frontend (visível no DevTools do navegador)</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Imprimir a chave em logs de erro que ficam expostos</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Compartilhar o repositório sem remover as credenciais</div>
+          </div>
+          <div class="attack-block">
+            <div class="attack-block-label lbl-green">Como o PixGateway se protege</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>.gitignore bloqueia o .env de ir para o GitHub</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>Chave fica SOMENTE nas variáveis de ambiente do Railway (painel seguro)</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>Frontend nunca conhece a chave — só o backend acessa</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>Logs nunca imprimem o conteúdo de variáveis sensíveis</div>
+          </div>
+          <div class="attack-block-full">
+            <div class="attack-block-label lbl-orange">Cenário real</div>
+            <div class="scenario-box">
+              <div class="scenario-text">Em 2023, pesquisadores encontraram mais de 100.000 chaves de API expostas no GitHub só em repositórios públicos de desenvolvedores iniciantes. Bots varrem o GitHub em tempo real procurando padrões de API keys. <strong>Tempo médio do vazamento até o abuso: menos de 30 segundos.</strong></div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- 4. MAN-IN-THE-MIDDLE -->
+      <div class="attack-card critical" onclick="toggleAttack(this)">
+        <div class="attack-header">
+          <div class="attack-icon-wrap">🕵️</div>
+          <div class="attack-meta">
+            <div class="attack-name">Man-in-the-Middle (Interceptação de Tráfego)</div>
+            <div class="attack-tagline">Hacker se posiciona entre o cliente e o servidor para interceptar, ler ou modificar dados em trânsito</div>
+          </div>
+          <div class="attack-severity">
+            <span class="severity-badge sev-critical">CRÍTICO</span>
+          </div>
+          <span class="attack-chevron">▾</span>
+        </div>
+        <div class="attack-body"><div class="attack-content">
+          <div class="attack-block">
+            <div class="attack-block-label lbl-red">Como o ataque funciona</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Em redes públicas (cafés, aeroportos), hacker cria um ponto de acesso Wi-Fi falso</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Tráfego HTTP sem criptografia passa pelo hacker antes de chegar ao servidor</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Hacker pode ler dados do cliente (nome, e-mail, valor) ou modificar respostas</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Sem HTTPS, o QR Code poderia ser substituído pelo do hacker</div>
+          </div>
+          <div class="attack-block">
+            <div class="attack-block-label lbl-green">Como o PixGateway se protege</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>HTTPS obrigatório em toda comunicação — tráfego criptografado de ponta a ponta</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>Railway e Vercel fornecem certificados SSL automáticos</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>Hacker vê dados criptografados — ilegíveis sem a chave privada do servidor</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>A Woovi só envia webhooks para URLs HTTPS — conexão sem criptografia é recusada</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- ALTO -->
+      <div class="attack-cat-header" style="margin-top:36px;border-bottom-color:#FED7AA">
+        <div class="category-icon" style="background:#FFF7ED">🟠</div>
+        <div>
+          <div class="category-name" style="color:#EA580C">Ataques de Alto Risco</div>
+          <div class="category-desc">Podem causar interrupção do serviço, fraude ou acesso não autorizado</div>
+        </div>
+      </div>
+
+      <!-- 5. BRUTE FORCE -->
+      <div class="attack-card high" onclick="toggleAttack(this)">
+        <div class="attack-header">
+          <div class="attack-icon-wrap">🔨</div>
+          <div class="attack-meta">
+            <div class="attack-name">Brute Force (Força Bruta no Login)</div>
+            <div class="attack-tagline">Bot tenta milhares de combinações de senha por segundo até acertar as credenciais do painel admin</div>
+          </div>
+          <div class="attack-severity">
+            <span class="severity-badge sev-high">ALTO</span>
+          </div>
+          <span class="attack-chevron">▾</span>
+        </div>
+        <div class="attack-body"><div class="attack-content">
+          <div class="attack-block">
+            <div class="attack-block-label lbl-red">Como o ataque funciona</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Script automatizado faz POST /api/auth/login com combinações de senha</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Sem limite de tentativas: pode testar 1 milhão de senhas em horas</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Com acesso admin: hacker vê todas as cobranças, clientes e dados financeiros</div>
+          </div>
+          <div class="attack-block">
+            <div class="attack-block-label lbl-green">Como o PixGateway se protege</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>Rate limiting: máximo 5 tentativas de login por IP a cada 60 segundos</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>Após exceder: erro 429, espera obrigatória</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>Senha forte com letras, números e símbolos (mínimo 16 caracteres)</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>JWT com expiração de 8h — sessões curtas limitam o dano se comprometidas</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- 6. SQL INJECTION -->
+      <div class="attack-card high" onclick="toggleAttack(this)">
+        <div class="attack-header">
+          <div class="attack-icon-wrap">💉</div>
+          <div class="attack-meta">
+            <div class="attack-name">SQL Injection (Injeção de Código no Banco)</div>
+            <div class="attack-tagline">Hacker insere comandos SQL maliciosos em campos de texto para manipular, ler ou destruir o banco de dados</div>
+          </div>
+          <div class="attack-severity">
+            <span class="severity-badge sev-high">ALTO</span>
+          </div>
+          <span class="attack-chevron">▾</span>
+        </div>
+        <div class="attack-body"><div class="attack-content">
+          <div class="attack-block">
+            <div class="attack-block-label lbl-red">Como o ataque funciona</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>No campo "nome do cliente", hacker digita: <code>' OR '1'='1'; DROP TABLE charges; --</code></div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Sistema sem proteção executa isso como código SQL real</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Pode apagar tabelas, ler dados de todos os clientes ou criar cobranças falsas</div>
+          </div>
+          <div class="attack-block">
+            <div class="attack-block-label lbl-green">Como o PixGateway se protege</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>SDK do Supabase usa queries parametrizadas — input do usuário nunca vira código</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>O banco trata o texto digitado como "dado puro", não como instrução</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>RLS no Supabase adiciona segunda camada de controle de acesso</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- 7. DDoS -->
+      <div class="attack-card high" onclick="toggleAttack(this)">
+        <div class="attack-header">
+          <div class="attack-icon-wrap">🌊</div>
+          <div class="attack-meta">
+            <div class="attack-name">DDoS (Negação de Serviço Distribuída)</div>
+            <div class="attack-tagline">Milhares de computadores zumbis inundam o servidor com requisições até ele travar e ficar fora do ar</div>
+          </div>
+          <div class="attack-severity">
+            <span class="severity-badge sev-high">ALTO</span>
+          </div>
+          <span class="attack-chevron">▾</span>
+        </div>
+        <div class="attack-body"><div class="attack-content">
+          <div class="attack-block">
+            <div class="attack-block-label lbl-red">Como o ataque funciona</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Botnet (rede de computadores infectados) recebe ordem para atacar sua URL</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Milhares de requisições por segundo sobrecarregam o servidor</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Gateway fica indisponível — clientes não conseguem pagar</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Pode ser usado como distração para outro ataque simultâneo</div>
+          </div>
+          <div class="attack-block">
+            <div class="attack-block-label lbl-green">Como o PixGateway se protege</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>Railway absorve ataques básicos de DDoS na camada de infraestrutura</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>Rate limiting por IP limita o dano de cada fonte</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>Vercel (frontend) tem proteção DDoS nativa e CDN distribuído</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>Fase futura: Cloudflare como camada adicional de proteção</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- 8. CREDENTIAL STUFFING -->
+      <div class="attack-card high" onclick="toggleAttack(this)">
+        <div class="attack-header">
+          <div class="attack-icon-wrap">📋</div>
+          <div class="attack-meta">
+            <div class="attack-name">Credential Stuffing (Reutilização de Senhas Vazadas)</div>
+            <div class="attack-tagline">Hacker usa listas de email/senha vazados de outros sites para tentar acessar o painel do seu gateway</div>
+          </div>
+          <div class="attack-severity">
+            <span class="severity-badge sev-high">ALTO</span>
+          </div>
+          <span class="attack-chevron">▾</span>
+        </div>
+        <div class="attack-body"><div class="attack-content">
+          <div class="attack-block">
+            <div class="attack-block-label lbl-red">Como o ataque funciona</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Existem bilhões de pares email/senha disponíveis na dark web (vazamentos de Netflix, LinkedIn etc)</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Pessoas reutilizam senhas — a mesma do Netflix pode ser a do seu painel</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Bot testa essas combinações automaticamente no seu endpoint de login</div>
+          </div>
+          <div class="attack-block">
+            <div class="attack-block-label lbl-green">Como o PixGateway se protege</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>Rate limiting no login bloqueia tentativas em massa</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>Usar senha ÚNICA para o gateway — nunca reutilizar de outros serviços</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>Fase futura: 2FA (segundo fator de autenticação) para o painel admin</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- MÉDIO -->
+      <div class="attack-cat-header" style="margin-top:36px;border-bottom-color:#FDE68A">
+        <div class="category-icon" style="background:#FFFBEB">🟡</div>
+        <div>
+          <div class="category-name" style="color:#D97706">Ataques de Médio Risco</div>
+          <div class="category-desc">Causam prejuízo ou exposição de dados, mas com impacto mais controlado</div>
+        </div>
+      </div>
+
+      <!-- 9. CORS ATTACK -->
+      <div class="attack-card medium" onclick="toggleAttack(this)">
+        <div class="attack-header">
+          <div class="attack-icon-wrap">🌐</div>
+          <div class="attack-meta">
+            <div class="attack-name">CORS Abuse (Abuso de Requisição Cross-Origin)</div>
+            <div class="attack-tagline">Site malicioso faz chamadas para sua API usando as credenciais do navegador de um usuário logado</div>
+          </div>
+          <div class="attack-severity">
+            <span class="severity-badge sev-medium">MÉDIO</span>
+          </div>
+          <span class="attack-chevron">▾</span>
+        </div>
+        <div class="attack-body"><div class="attack-content">
+          <div class="attack-block">
+            <div class="attack-block-label lbl-red">Como o ataque funciona</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Admin visita um site malicioso enquanto está logado no painel</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Site malicioso faz chamadas para sua API em segundo plano usando o token JWT do navegador</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>CORS sem whitelist: o servidor aceita requisições de qualquer origem</div>
+          </div>
+          <div class="attack-block">
+            <div class="attack-block-label lbl-green">Como o PixGateway se protege</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>CORS configurado com whitelist explícita — só o domínio do Vercel é aceito</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>Qualquer outro domínio tentando chamar a API recebe erro de CORS bloqueado pelo navegador</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- 10. SENSITIVE DATA IN LOGS -->
+      <div class="attack-card medium" onclick="toggleAttack(this)">
+        <div class="attack-header">
+          <div class="attack-icon-wrap">📄</div>
+          <div class="attack-meta">
+            <div class="attack-name">Exposição em Logs (Data Leakage via Logs)</div>
+            <div class="attack-tagline">Dados sensíveis de clientes ou chaves de API ficam gravados em arquivos de log acessíveis por terceiros</div>
+          </div>
+          <div class="attack-severity">
+            <span class="severity-badge sev-medium">MÉDIO</span>
+          </div>
+          <span class="attack-chevron">▾</span>
+        </div>
+        <div class="attack-body"><div class="attack-content">
+          <div class="attack-block">
+            <div class="attack-block-label lbl-red">Como acontece</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Desenvolvedor adiciona console.log(req.body) para debugar — esquece de remover</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Payload do webhook fica nos logs: CPF, e-mail, valor, txid de todos os clientes</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Logs do Railway ficam acessíveis a qualquer pessoa com acesso ao projeto</div>
+          </div>
+          <div class="attack-block">
+            <div class="attack-block-label lbl-green">Como o PixGateway se protege</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>Regra no CLAUDE.md: logs só registram event_id e tipo de evento — nunca payload completo</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>Em produção: NODE_ENV=production ativa error handler sem stack trace</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>Revisão obrigatória de todos os console.log antes do deploy em produção</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- 11. ERRO 500 INFORMATIVO -->
+      <div class="attack-card medium" onclick="toggleAttack(this)">
+        <div class="attack-header">
+          <div class="attack-icon-wrap">⚠️</div>
+          <div class="attack-meta">
+            <div class="attack-name">Error Disclosure (Erros que Revelam a Arquitetura)</div>
+            <div class="attack-tagline">Mensagens de erro detalhadas expõem caminhos de arquivo, versões de bibliotecas e estrutura interna do sistema</div>
+          </div>
+          <div class="attack-severity">
+            <span class="severity-badge sev-medium">MÉDIO</span>
+          </div>
+          <span class="attack-chevron">▾</span>
+        </div>
+        <div class="attack-body"><div class="attack-content">
+          <div class="attack-block">
+            <div class="attack-block-label lbl-red">Como acontece</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Sem tratamento de erro: erro 500 retorna a stack trace completa do Node.js</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Revela: caminho de arquivos (/home/usuario/pixgateway/src/...), versão do Node, bibliotecas usadas</div>
+            <div class="attack-bullet"><span class="ab-dot ab-red"></span>Hacker usa essa informação para buscar vulnerabilidades específicas dessas versões</div>
+          </div>
+          <div class="attack-block">
+            <div class="attack-block-label lbl-green">Como o PixGateway se protege</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>Error handler global: em produção retorna só {"error":"Erro interno"}</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>Stack trace vai para o log interno (Railway) — não para o cliente</div>
+            <div class="attack-bullet"><span class="ab-dot ab-green"></span>Helmet.js remove headers que revelam tecnologias usadas (X-Powered-By: Express)</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- CHECKLIST DE PREVENÇÃO -->
+      <div class="prevention-section">
+        <div class="prev-title">✅ Checklist de Prevenção — PixGateway Fase 1</div>
+        <div class="prev-sub">Clique para marcar cada item conforme implementa. Todos devem estar marcados antes de ir para produção.</div>
+
+        <div class="checklist-grid" id="checklist">
+
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">Validação HMAC no endpoint de webhook — rejeitar sem assinatura válida</div>
+            <span class="check-tag ctag-critical">CRÍTICO</span>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">Tabela webhook_events para bloquear replay attacks</div>
+            <span class="check-tag ctag-critical">CRÍTICO</span>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">WOOVI_APP_ID apenas em variável de ambiente do Railway — nunca no código</div>
+            <span class="check-tag ctag-critical">CRÍTICO</span>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">.env no .gitignore — confirmado que não foi para o GitHub</div>
+            <span class="check-tag ctag-critical">CRÍTICO</span>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">HTTPS ativo no Railway e Vercel — certificado SSL verificado</div>
+            <span class="check-tag ctag-critical">CRÍTICO</span>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">Rate limiting no login: máx. 5 tentativas por IP por minuto</div>
+            <span class="check-tag ctag-high">ALTO</span>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">Rate limiting nas cobranças: máx. 20 por IP a cada 15 minutos</div>
+            <span class="check-tag ctag-high">ALTO</span>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">Queries parametrizadas — SDK Supabase utilizado em todas as consultas</div>
+            <span class="check-tag ctag-high">ALTO</span>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">RLS habilitado no Supabase — frontend sem acesso direto ao banco</div>
+            <span class="check-tag ctag-high">ALTO</span>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">Helmet.js instalado e ativo no Express</div>
+            <span class="check-tag ctag-high">ALTO</span>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">CORS com whitelist — apenas domínio do Vercel autorizado</div>
+            <span class="check-tag ctag-medium">MÉDIO</span>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">Logs sem dados sensíveis — nenhum console.log(req.body) em produção</div>
+            <span class="check-tag ctag-medium">MÉDIO</span>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">Error handler global retornando só mensagem genérica em produção</div>
+            <span class="check-tag ctag-medium">MÉDIO</span>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">JWT com expiração de 8h — testado com token expirado retornando 401</div>
+            <span class="check-tag ctag-medium">MÉDIO</span>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">Senha do admin única e forte — nunca reutilizada de outro serviço</div>
+            <span class="check-tag ctag-high">ALTO</span>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">Agente QA executado — 100% dos testes de segurança passando</div>
+            <span class="check-tag ctag-critical">CRÍTICO</span>
+          </div>
+
+        </div>
+
+        <div class="prev-progress">
+          <div class="prev-bar-wrap">
+            <div class="prev-bar-fill" id="prev-bar" style="width:0%"></div>
+          </div>
+          <div class="prev-bar-label" id="prev-label">0 / 16 itens</div>
+        </div>
+      </div>
+
+    </div><!-- /attack-section -->
+
+  </div><!-- /main -->
+</div><!-- /layout -->
+
+<script>
+// ─── TOGGLE TERM ───
+function toggle(card) {
+  const isOpen = card.classList.contains('open')
+  // Fechar todos
+  document.querySelectorAll('.term-card.open').forEach(c => c.classList.remove('open'))
+  // Abrir o clicado se estava fechado
+  if (!isOpen) card.classList.add('open')
+}
+
+// ─── NAV ACTIVE ───
+function setActive(el) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'))
+  el.classList.add('active')
+}
+
+// ─── BUSCA ───
+function buscar(query) {
+  const q = query.toLowerCase().trim()
+  const cards = document.querySelectorAll('.term-card')
+  const categories = document.querySelectorAll('.category')
+  let found = 0
+
+  if (!q) {
+    cards.forEach(c => c.style.display = '')
+    categories.forEach(c => c.style.display = '')
+    document.getElementById('search-count').textContent = ''
+    document.getElementById('no-results').style.display = 'none'
+    return
+  }
+
+  categories.forEach(cat => {
+    let catHasVisible = false
+    cat.querySelectorAll('.term-card').forEach(card => {
+      const text = card.textContent.toLowerCase()
+      const match = text.includes(q)
+      card.style.display = match ? '' : 'none'
+      if (match) { catHasVisible = true; found++ }
+    })
+    cat.style.display = catHasVisible ? '' : 'none'
+  })
+
+  document.getElementById('search-count').textContent = found > 0 ? `${found} encontrado${found > 1 ? 's' : ''}` : ''
+  document.getElementById('no-results').style.display = found === 0 ? 'block' : 'none'
+}
+
+// ─── TOTAL COUNT ───
+document.getElementById('total-count').textContent = document.querySelectorAll('.term-card').length
+
+// ─── ATTACK TOGGLE ───
+function toggleAttack(card) {
+  const isOpen = card.classList.contains('open')
+  document.querySelectorAll('.attack-card.open').forEach(c => c.classList.remove('open'))
+  if (!isOpen) card.classList.add('open')
+}
+
+// ─── CHECKLIST ───
+function toggleCheck(item) {
+  item.classList.toggle('checked')
+  if (item.classList.contains('checked')) {
+    item.querySelector('.check-box').textContent = '✓'
+  } else {
+    item.querySelector('.check-box').textContent = ''
+  }
+  updateProgress()
+}
+
+function updateProgress() {
+  const total = document.querySelectorAll('.check-item').length
+  const done  = document.querySelectorAll('.check-item.checked').length
+  const pct   = Math.round((done / total) * 100)
+  document.getElementById('prev-bar').style.width = pct + '%'
+  document.getElementById('prev-label').textContent = `${done} / ${total} itens`
+}
+
+// ─── SCROLL SPY ───
+const sections = document.querySelectorAll('.category, .attack-section')
+const navItems = document.querySelectorAll('.nav-item')
+
+window.addEventListener('scroll', () => {
+  let current = ''
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 80) current = s.id
+  })
+  navItems.forEach(n => {
+    n.classList.toggle('active', n.getAttribute('href') === '#' + current)
+  })
+})
+</script>
+</body>
+</html>
